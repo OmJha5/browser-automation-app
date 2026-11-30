@@ -8,6 +8,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+# JSX text escaping
+
+Escape apostrophes and quotes in JSX text content — raw `'` and `"` trip the
+`react/no-unescaped-entities` lint rule. Use `&apos;` for apostrophes and
+`&quot;` for quotes (e.g. `you&apos;re`, `doesn&apos;t`). This applies only to
+literal text between JSX tags, not to string attribute values or JS strings.
+
 # Database types
 
 Derive database types from the Drizzle schema — never hand-write custom or partial
