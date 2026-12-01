@@ -23,6 +23,7 @@
     "@shadcn/react": "^0.3.1",
     "@trigger.dev/react-hooks": "^4.8.10",
     "@trigger.dev/sdk": "^4.8.10",
+    "@xyflow/react": "^12.12.1",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
