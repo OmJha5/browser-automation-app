@@ -17,6 +17,13 @@ consult the official LLM docs index at https://reactflow.dev/llms.txt and follow
 the linked pages relevant to what you're building. Do not rely on memory for
 component names, props, hook signatures, or usage patterns.
 
+# Liveblocks — don't trust training data
+
+This project uses Liveblocks for real-time collaboration. Do not rely on
+training data when integrating or working with Liveblocks — load and follow the
+`/liveblocks-best-practices` skill (in `.agents/skills/liveblocks-best-practices/`)
+before writing or changing any Liveblocks code.
+
 # JSX text escaping
 
 Escape apostrophes and quotes in JSX text content — raw `'` and `"` trip the
