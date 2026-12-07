@@ -18,7 +18,7 @@ export async function createWorkflowAction(name: string) {
 
   const workflow = await createWorkflow(orgId, name)
 
-  revalidatePath("/workflows", "layout")
+  revalidatePath("/", "layout")
   redirect(`/workflows/${workflow.id}`)
 }
 
@@ -37,7 +37,7 @@ export async function deleteWorkflowAction(id: string) {
   // The workflow id doubles as its Liveblocks room id — clean it up too.
   await liveblocks.deleteRoom(id)
 
-  revalidatePath("/workflows", "layout")
+  revalidatePath("/", "layout")
   redirect("/")
 }
 
