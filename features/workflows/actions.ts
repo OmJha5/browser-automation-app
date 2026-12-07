@@ -6,7 +6,8 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import type { helloWorldTask } from "@/trigger/example"
-import { createWorkflow } from "@/features/workflows/data"
+import { liveblocks } from "@/lib/liveblocks"
+import { createWorkflow, deleteWorkflow } from "@/features/workflows/data"
 
 export async function createWorkflowAction(name: string) {
   const { userId, orgId } = await auth()
@@ -19,6 +20,25 @@ export async function createWorkflowAction(name: string) {
 
   revalidatePath("/workflows", "layout")
   redirect(`/workflows/${workflow.id}`)
+}
+
+export async function deleteWorkflowAction(id: string) {
+  const { userId, orgId } = await auth()
+
+  if (!userId || !orgId) {
+    throw new Error("No active organization")
+  }
+
+  const workflow = await deleteWorkflow(orgId, id)
+  if (!workflow) {
+    throw new Error("Workflow not found")
+  }
+
+  // The workflow id doubles as its Liveblocks room id — clean it up too.
+  await liveblocks.deleteRoom(id)
+
+  revalidatePath("/workflows", "layout")
+  redirect("/")
 }
 
 export async function runWorkflowAction() {
