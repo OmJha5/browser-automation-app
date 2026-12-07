@@ -1,4 +1,5 @@
 import { auth, clerkClient } from "@clerk/nextjs/server"
+import { NextResponse } from "next/server"
 
 // `Liveblocks` is a global interface declared in liveblocks.config.ts.
 type UserInfo = Liveblocks["UserMeta"]["info"]
@@ -6,24 +7,27 @@ type UserInfo = Liveblocks["UserMeta"]["info"]
 export async function POST(request: Request) {
   const { userId, orgId } = await auth()
   if (!userId || !orgId) {
-    return new Response("Unauthorized", { status: 401 })
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
   let body
   try {
     body = await request.json()
   } catch {
-    return new Response("Invalid JSON body", { status: 400 })
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
   }
   const userIds = body?.userIds
 
   if (!Array.isArray(userIds) || userIds.some((id) => typeof id !== "string")) {
-    return new Response("Expected { userIds: string[] }", { status: 400 })
+    return NextResponse.json(
+      { error: "Expected { userIds: string[] }" },
+      { status: 400 }
+    )
   }
 
   const ids = userIds as string[]
   if (ids.length === 0) {
-    return Response.json([])
+    return NextResponse.json([])
   }
 
   // Only resolve users that belong to the caller's organization, so display
@@ -52,5 +56,5 @@ export async function POST(request: Request) {
     }
   })
 
-  return Response.json(resolved)
+  return NextResponse.json(resolved)
 }
