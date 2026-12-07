@@ -28,9 +28,7 @@ export function WorkflowShell({ workflowId }: WorkflowShellProps) {
         </ResizablePanelGroup>
       </ResizablePanel>
       <ResizableHandle />
-      <ResizablePanel defaultSize="16rem" minSize="14rem" maxSize="36rem">
-        <RightSidebar />
-      </ResizablePanel>
+      <RightSidebar />
     </ResizablePanelGroup>
   )
 }
