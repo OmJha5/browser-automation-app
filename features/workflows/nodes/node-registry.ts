@@ -21,7 +21,7 @@ export type NodeDefinition = {
 }
 
 export const nodeRegistry = {
-  "start": {
+  start: {
     type: "start",
     kind: "trigger",
     label: "Start",
