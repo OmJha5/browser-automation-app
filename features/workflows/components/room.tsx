@@ -8,6 +8,7 @@ import {
 } from "@liveblocks/react/suspense"
 
 import { Spinner } from "@/components/ui/spinner"
+import { resolveLiveblocksUsers } from "@/features/workflows/lib/resolve-users"
 
 export function Room({
   roomId,
@@ -17,7 +18,11 @@ export function Room({
   children: ReactNode
 }) {
   return (
-    <LiveblocksProvider throttle={16} authEndpoint="/api/liveblocks/auth">
+    <LiveblocksProvider
+      throttle={16}
+      authEndpoint="/api/liveblocks/auth"
+      resolveUsers={resolveLiveblocksUsers}
+    >
       <RoomProvider id={roomId}>
         <ClientSideSuspense
           fallback={
