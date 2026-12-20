@@ -19,4 +19,9 @@ export default defineConfig({
     },
   },
   dirs: ["features"],
+  build: {
+    // Stagehand reads dist/assets/stagehand-extension.zip relative to its own
+    // module path, so keep it external instead of bundling it into the task.
+    external: ["@browserbasehq/stagehand"],
+  },
 });
