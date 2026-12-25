@@ -203,6 +203,13 @@
       "source": "neondatabase/agent-skills",
       "sourceType": "github"
     },
+    "resend": {
+      "commit": "293d255481a8fb8133f8c7b5365f67088d419097",
+      "computedHash": "fe2c9ab98df3f2b77b465e52123a00fbe3d1ffeea2fcb7f7d168a940fd15c71a",
+      "skillPath": "skills/resend/SKILL.md",
+      "source": "resend/resend-skills",
+      "sourceType": "github"
+    },
     "yjs-best-practices": {
       "commit": "8244adfb6c8f8444285a24a800437feb3e7efc65",
       "computedHash": "a014fe8870c16e4cb10a38acf40ac730a4bd94f61235498c1269b476274d875b",
