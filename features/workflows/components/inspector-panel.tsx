@@ -33,7 +33,7 @@ export function InspectorPanel({ selection }: { selection: StepSelection }) {
         <span className="truncate text-xs font-semibold">{step.title}</span>
       </div>
       {step.error ? (
-        <pre className="min-h-0 flex-1 overflow-auto p-3 font-mono text-xs break-words whitespace-pre-wrap text-destructive">
+        <pre className="min-h-0 flex-1 overflow-auto p-3 font-mono text-xs wrap-break-word whitespace-pre-wrap text-destructive">
           {step.error}
         </pre>
       ) : step.output !== undefined ? (
