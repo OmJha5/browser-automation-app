@@ -87,11 +87,16 @@ export const runWorkflowTask = task({
     // separate provider key is needed.
     let browser: StagehandBrowser | undefined
     let stagehand: Stagehand | undefined
+    // The Browserbase session id, captured the moment the session opens so it can
+    // be returned in the run's output — a panel reads it there to fetch the replay
+    // once the run finishes and the recording is available.
+    let browserbaseSessionId: string | undefined
     const getStagehand = async () => {
       if (stagehand) return stagehand
       const apiKey = process.env.BROWSERBASE_API_KEY
       if (!apiKey) throw new Error("BROWSERBASE_API_KEY is not set")
       browser = await browserbase.launch({ apiKey })
+      browserbaseSessionId = browser.sessionId
       stagehand = await Stagehand.create({
         browser,
         apiKey,
@@ -165,6 +170,6 @@ export const runWorkflowTask = task({
       }
     }
 
-    return { steps }
+    return { steps, browserbaseSessionId }
   },
 })
