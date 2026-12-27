@@ -5,6 +5,7 @@ import { buildStepPrompt } from "@/features/workflows/prompts/agent-step-prompt"
 import { StepDecisionSchema } from "@/features/workflows/zod/agent-step-decision"
 
 const MAX_STEPS = 10
+const MAX_IDENTICAL_REPEATS = 2
 
 export async function agent({
   stagehand,
@@ -14,6 +15,8 @@ export async function agent({
   instruction: string
 }) {
   const history: string[] = []
+  let lastActionKey = ""
+  let repeatCount = 0
 
   for (let stepNumber = 1; stepNumber <= MAX_STEPS; stepNumber++) {
     const [page] = await stagehand.browser.context.pages()
@@ -49,6 +52,23 @@ export async function agent({
       return { success: false, message: value, completed: false }
     }
 
+    // Stop early if the planner keeps choosing the exact same action on the
+    // same URL instead of burning through MAX_STEPS.
+    const actionKey = `${decision.action}:${value.toLowerCase()}@${url}`
+    if (actionKey === lastActionKey) {
+      repeatCount += 1
+      if (repeatCount > MAX_IDENTICAL_REPEATS) {
+        return {
+          success: false,
+          message: `Stopped early: repeated ${decision.action}("${value}") on ${url} without making progress.`,
+          completed: false,
+        }
+      }
+    } else {
+      lastActionKey = actionKey
+      repeatCount = 1
+    }
+
     if (decision.action === "goto") {
       if (!isHttpUrl(value)) {
         history.push(
@@ -70,8 +90,11 @@ export async function agent({
 
     try {
       const { data: result } = await stagehand.act(value)
+      const nextUrl = await page.url()
+      const urlNote =
+        nextUrl === url ? "(URL unchanged)" : `(URL changed to ${nextUrl})`
       history.push(
-        `Step ${stepNumber}: act("${value}") -> ${result.success ? "ok" : "failed"}: ${result.message}`
+        `Step ${stepNumber}: act("${value}") -> ${result.success ? "ok" : "failed"}: ${result.message} ${urlNote}`
       )
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
