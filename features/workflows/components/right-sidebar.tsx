@@ -388,12 +388,32 @@ function RunButton({ workflowId }: { workflowId: string }) {
       onClick={() => {
         const graph = { nodes: getNodes(), edges: getEdges() }
         const problems = validateGraph(graph)
-        if (problems.length > 0) {
+        if (problems.length === 1) {
           toast.error(problems[0])
           return
         }
+        if (problems.length > 1) {
+          toast.error("Fix these issues before running", {
+            description: (
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs">
+                {problems.map((problem) => (
+                  <li key={problem}>{problem}</li>
+                ))}
+              </ul>
+            ),
+          })
+          return
+        }
         startTransition(async () => {
-          await runWorkflowAction({ id: workflowId, graph })
+          try {
+            await runWorkflowAction({ id: workflowId, graph })
+          } catch (error) {
+            toast.error(
+              error instanceof Error
+                ? error.message
+                : "Couldn't start the workflow."
+            )
+          }
         })
       }}
     >

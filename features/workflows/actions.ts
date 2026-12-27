@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import type { runWorkflowTask } from "@/features/workflows/tasks/run-workflow"
+import { validateGraph } from "@/features/workflows/lib/validate-graph"
 import { nodeRegistry } from "@/features/workflows/nodes/node-registry"
 import { liveblocks } from "@/lib/liveblocks"
 import {
@@ -70,6 +71,11 @@ export async function runWorkflowAction({
     throw new Error(
       "This workflow uses a Pro-only node. Upgrade to Pro to run it."
     )
+  }
+
+  const problems = validateGraph(graph)
+  if (problems.length > 0) {
+    throw new Error(problems[0])
   }
 
   await saveWorkflowGraph({ orgId, id, graph })

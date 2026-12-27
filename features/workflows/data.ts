@@ -2,7 +2,6 @@ import { and, desc, eq } from "drizzle-orm"
 
 import { db } from "@/lib/db"
 import { WorkflowGraph, workflows } from "@/lib/db/schema"
-import { validateGraph } from "@/features/workflows/lib/validate-graph"
 
 export async function saveWorkflowGraph({
   orgId,
@@ -13,9 +12,6 @@ export async function saveWorkflowGraph({
   id: string
   graph: WorkflowGraph
 }) {
-  const problems = validateGraph(graph)
-  if (problems.length > 0) throw new Error(problems.join(" "))
-
   await db
     .update(workflows)
     .set({ graph, updatedAt: new Date() })
