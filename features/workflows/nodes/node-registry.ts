@@ -36,6 +36,8 @@ export type NodeDefinition = {
   accent: string // Tailwind classes for the icon chip color
   fields: NodeField[]
   outputs: NodeOutput[]
+  // When true, only organizations on the Pro plan can add or run this node.
+  isPremium: boolean
 }
 
 export const nodeRegistry = {
@@ -45,6 +47,7 @@ export const nodeRegistry = {
     label: "Start",
     icon: MousePointerClick,
     accent: "bg-blue-500 text-white",
+    isPremium: false,
     fields: [],
     outputs: [],
   },
@@ -54,6 +57,7 @@ export const nodeRegistry = {
     label: "Open URL",
     icon: Globe,
     accent: "bg-emerald-500 text-white",
+    isPremium: false,
     fields: [
       {
         key: "url",
@@ -73,6 +77,7 @@ export const nodeRegistry = {
     label: "Act",
     icon: Pointer,
     accent: "bg-violet-500 text-white",
+    isPremium: false,
     fields: [
       {
         key: "instruction",
@@ -94,6 +99,7 @@ export const nodeRegistry = {
     label: "Extract",
     icon: ScanText,
     accent: "bg-amber-500 text-white",
+    isPremium: false,
     fields: [
       {
         key: "instruction",
@@ -111,6 +117,7 @@ export const nodeRegistry = {
     label: "Observe",
     icon: Eye,
     accent: "bg-sky-500 text-white",
+    isPremium: false,
     fields: [
       {
         key: "instruction",
@@ -132,6 +139,7 @@ export const nodeRegistry = {
     label: "Agent",
     icon: Bot,
     accent: "bg-rose-500 text-white",
+    isPremium: true,
     fields: [
       {
         key: "instruction",
@@ -153,6 +161,7 @@ export const nodeRegistry = {
     label: "Send Email",
     icon: Mail,
     accent: "bg-teal-500 text-white",
+    isPremium: false,
     fields: [
       {
         key: "to",

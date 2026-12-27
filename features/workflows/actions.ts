@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import type { runWorkflowTask } from "@/features/workflows/tasks/run-workflow"
+import { nodeRegistry } from "@/features/workflows/nodes/node-registry"
 import { liveblocks } from "@/lib/liveblocks"
 import {
   createWorkflow,
@@ -53,10 +54,22 @@ export async function runWorkflowAction({
   id: string
   graph: WorkflowGraph
 }) {
-  const { userId, orgId } = await auth()
+  const { userId, orgId, has } = await auth()
 
   if (!userId || !orgId) {
     throw new Error("No active organization")
+  }
+
+  // Premium nodes are Pro-only. Enforce it here rather than in the run task: the
+  // action holds the Clerk session (and has()), while the Trigger.dev task runs
+  // with no auth context. has() evaluates the active org, confirmed above.
+  const hasPremiumNode = graph.nodes.some(
+    (node) => nodeRegistry[node.data.type]?.isPremium
+  )
+  if (hasPremiumNode && !has({ plan: "pro" })) {
+    throw new Error(
+      "This workflow uses a Pro-only node. Upgrade to Pro to run it."
+    )
   }
 
   await saveWorkflowGraph({ orgId, id, graph })
