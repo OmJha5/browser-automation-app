@@ -18,7 +18,7 @@ export default defineConfig({
       randomize: true,
     },
   },
-  dirs: ["features"],
+  dirs: ["features/workflows/tasks"],
   build: {
     // Stagehand reads dist/assets/stagehand-extension.zip relative to its own
     // module path, so keep it external instead of bundling it into the task.
